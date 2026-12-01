@@ -1,0 +1,83 @@
+# jobwatch configuration. Not secret (secrets go in .env).
+# Patterns below are regular expressions, matched case-insensitively.
+#   \b = word boundary, so '\bintern\b' matches "Intern" but not "International".
+#   a|b = a or b.   (s)? = optional "s".
+# After editing, run:  python -m jobwatch check
+
+poll_interval_seconds: 180   # check every board every ~3 minutes
+jitter_seconds: 30           # plus a random 0-30 s, so we don't hit servers on exact clock ticks
+max_workers: 8               # boards fetched in parallel
+request_timeout_seconds: 20
+failure_alert_threshold: 3   # alert after this many failed checks in a row
+max_alerts_per_cycle: 25     # safety valve if filters are too broad
+database_path: data/jobs.db
+log_path: data/jobwatch.log
+
+# PLACEHOLDER criteria for a CSE fresher in India. Replace with your real ones.
+filters:
+  title_include:              # title must match at least ONE of these
+    - '\bintern(ship)?\b'
+    - '\btrainee\b'
+    - '\b(new|recent|fresh) ?(college )?grad(uate)?s?\b'
+    - '\bgraduate (engineer|developer|program)'
+    - '\bsoftware (development |developer )?engineer'
+    - '\bsoftware developer\b'
+    - '\bsde\b'
+    - '\bassociate (software )?(engineer|developer)\b'
+    - '\b(backend|back-end|frontend|front-end|full[ -]?stack) (engineer|developer)\b'
+    - '\b(data|ml|machine learning|ai) engineer\b'
+    - '\b(devops|cloud|platform|site reliability|infrastructure) engineer\b'
+    - '\b(member of technical staff|mts)\b'
+
+  title_exclude:              # title matching ANY of these is dropped (checked first)
+    - '\b(senior|sr\.?|staff|principal|lead|distinguished)\b'
+    - '\b(manager|director|head|vp|vice president|architect)\b'
+    - '\b(engineer|developer|sde)\s*-?\s*(iii|iv|[3-9])\b'  # level 3+ ("Software Engineer 3", "SDE III")
+    # Non-software roles that also say "intern"/"trainee":
+    - '\b(sales|account executive|recruit(er|ing)|talent|people|hr|payroll|legal|finance)\b'
+    - '\b(content|marketing|product management|design intern)\b'
+    - '\b(vlsi|analog|mixed signal|physical design)\b'      # hardware roles
+
+  location_include:           # at least ONE location must match
+    - '\bindia\b'
+    - '\b(bengaluru|bangalore|hyderabad|pune|chennai|mumbai|navi mumbai|kolkata|ahmedabad|jaipur|kochi|indore|coimbatore|chandigarh|trivandrum|thiruvananthapuram)\b'
+    - '\b(gurugram|gurgaon|noida|new delhi|delhi)\b'
+    - '\b(karnataka|telangana|maharashtra|tamil nadu|haryana|uttar pradesh|west bengal|kerala|gujarat)\b'
+    - '^\s*remote\s*$'         # a bare "Remote" with no country; foreign remote roles say "Remote - US" etc.
+  countries_include: [IN]     # used when the ATS gives a country code (Lever does)
+  allow_unknown_location: true  # e.g. Workday's "3 Locations": let it through rather than miss it
+
+# Boards to watch. Find more with:  python -m jobwatch probe <name> <name> ...
+# `every: N` = check only every Nth cycle (for huge boards you care less about).
+companies:
+  # Greenhouse
+  - {name: Groww,      ats: greenhouse, slug: groww}
+  - {name: Razorpay,   ats: greenhouse, slug: razorpaysoftwareprivatelimited}
+  - {name: Druva,      ats: greenhouse, slug: druva}
+  - {name: InMobi,     ats: greenhouse, slug: inmobi}
+  - {name: HackerRank, ats: greenhouse, slug: hackerrank}
+  - {name: MongoDB,    ats: greenhouse, slug: mongodb}
+  - {name: Databricks, ats: greenhouse, slug: databricks}
+  - {name: Stripe,     ats: greenhouse, slug: stripe}
+  - {name: Coinbase,   ats: greenhouse, slug: coinbase}
+  - {name: Elastic,    ats: greenhouse, slug: elastic}
+  - {name: GitLab,     ats: greenhouse, slug: gitlab}
+  - {name: Twilio,     ats: greenhouse, slug: twilio}
+  - {name: Okta,       ats: greenhouse, slug: okta}
+  - {name: Rubrik,     ats: greenhouse, slug: rubrik}
+  # Lever
+  - {name: CRED,       ats: lever, slug: cred}
+  - {name: Meesho,     ats: lever, slug: meesho}
+  - {name: Zeta,       ats: lever, slug: zeta}
+  - {name: Paytm,      ats: lever, slug: paytm}
+  - {name: Mindtickle, ats: lever, slug: mindtickle}
+  # Ashby
+  - {name: Atlan,      ats: ashby, slug: atlan}
+  - {name: Tekion,     ats: ashby, slug: tekion}
+  # Workday (newest jobs first; we read the first max_pages pages of 20)
+  - name: NVIDIA
+    ats: workday
+    host: nvidia.wd5.myworkdayjobs.com
+    tenant: nvidia
+    site: NVIDIAExternalCareerSite
+    max_pages: 3

@@ -1,0 +1,112 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "f763c6b3-5167-4a67-b691-4c3fa2c44156",
+      "title": "Software Engineer, Data Infrastructure",
+      "location": "San Francisco",
+      "secondaryLocations": [
+        {
+          "location": "New York City",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "New York",
+              "addressCountry": "United States",
+              "addressLocality": "New York"
+            }
+          }
+        },
+        {
+          "location": "Seattle",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "Washington",
+              "addressCountry": "United States",
+              "addressLocality": "Seattle"
+            }
+          }
+        },
+        {
+          "location": "Mountain View",
+          "address": {
+            "postalAddress": {
+              "addressRegion": "California",
+              "addressCountry": "United States",
+              "addressLocality": "Mountain View"
+            }
+          }
+        }
+      ],
+      "publishedAt": "2024-06-27T22:14:24.195+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "San Francisco"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156",
+      "applyUrl": "https://jobs.ashbyhq.com/openai/f763c6b3-5167-4a67-b691-4c3fa2c44156/application"
+    },
+    {
+      "id": "8fb1615c-34bf-47c4-a1d1-b7b2f836bbd3",
+      "title": "Technical Program Manager, Compute Infrastructure",
+      "location": "San Francisco",
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-05T02:20:02.702+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "San Francisco"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/openai/8fb1615c-34bf-47c4-a1d1-b7b2f836bbd3",
+      "applyUrl": "https://jobs.ashbyhq.com/openai/8fb1615c-34bf-47c4-a1d1-b7b2f836bbd3/application"
+    },
+    {
+      "id": "240d459b-696d-43eb-8497-fab3e56ecd9b",
+      "title": "Research Engineer",
+      "location": "San Francisco",
+      "secondaryLocations": [],
+      "publishedAt": "2025-04-05T00:03:20.653+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "San Francisco"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/openai/240d459b-696d-43eb-8497-fab3e56ecd9b",
+      "applyUrl": "https://jobs.ashbyhq.com/openai/240d459b-696d-43eb-8497-fab3e56ecd9b/application"
+    },
+    {
+      "id": "unlisted-example",
+      "title": "Hidden job",
+      "location": "San Francisco",
+      "secondaryLocations": [],
+      "publishedAt": "2025-04-05T00:03:20.653+00:00",
+      "isListed": false,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": {
+        "postalAddress": {
+          "addressRegion": "California",
+          "addressCountry": "United States",
+          "addressLocality": "San Francisco"
+        }
+      },
+      "jobUrl": "https://jobs.ashbyhq.com/openai/240d459b-696d-43eb-8497-fab3e56ecd9b",
+      "applyUrl": "https://jobs.ashbyhq.com/openai/240d459b-696d-43eb-8497-fab3e56ecd9b/application"
+    }
+  ]
+}

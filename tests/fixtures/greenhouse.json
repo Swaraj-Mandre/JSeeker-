@@ -1,0 +1,51 @@
+{
+  "jobs": [
+    {
+      "id": 4970739101,
+      "title": "Assistant Manager - Internal Audit",
+      "absolute_url": "https://job-boards.eu.greenhouse.io/groww/jobs/4970739101",
+      "location": {
+        "name": "Bengaluru-VTP, India"
+      },
+      "first_published": "2026-09-14T03:49:28-04:00",
+      "updated_at": "2026-09-14T03:52:53-04:00",
+      "company_name": "Groww"
+    },
+    {
+      "id": 5049076101,
+      "title": "Content - Intern",
+      "absolute_url": "https://job-boards.eu.greenhouse.io/groww/jobs/5049076101",
+      "location": {
+        "name": "Bengaluru, India"
+      },
+      "first_published": "2026-11-26T07:19:15-05:00",
+      "updated_at": "2026-11-26T07:22:28-05:00",
+      "company_name": "Groww"
+    },
+    {
+      "id": 4979964101,
+      "title": "Creative Illustrator ",
+      "absolute_url": "https://job-boards.eu.greenhouse.io/groww/jobs/4979964101",
+      "location": {
+        "name": "Bengaluru-VTP, India"
+      },
+      "first_published": "2026-10-08T02:22:36-04:00",
+      "updated_at": "2026-10-08T02:42:18-04:00",
+      "company_name": "Groww"
+    },
+    {
+      "id": 5000706101,
+      "title": "Finance Content Creator",
+      "absolute_url": "https://job-boards.eu.greenhouse.io/groww/jobs/5000706101",
+      "location": {
+        "name": "Bengaluru, India"
+      },
+      "first_published": "2026-10-09T03:18:37-04:00",
+      "updated_at": "2026-10-09T03:18:37-04:00",
+      "company_name": "Groww"
+    }
+  ],
+  "meta": {
+    "total": 4
+  }
+}
